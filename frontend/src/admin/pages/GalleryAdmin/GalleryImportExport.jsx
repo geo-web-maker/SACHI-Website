@@ -95,8 +95,8 @@ export default function GalleryImportExport({ photos, canEdit, onChanged }) {
       onTick: setTick,
     });
     setResult((prev) => (resume && prev
-      ? { ...res, added: prev.added + res.added, replaced: prev.replaced + res.replaced, removed: prev.removed + res.removed, saved: prev.saved + res.saved, reused: prev.reused + res.reused, fingerprints: prev.fingerprints + res.fingerprints, uploaded: prev.uploaded + res.uploaded, cancelled: signal.aborted }
-      : { ...res, cancelled: signal.aborted }));
+      ? { ...res, total: prev.total, added: prev.added + res.added, replaced: prev.replaced + res.replaced, removed: prev.removed + res.removed, saved: prev.saved + res.saved, reused: prev.reused + res.reused, fingerprints: prev.fingerprints + res.fingerprints, uploaded: prev.uploaded + res.uploaded, cancelled: signal.aborted }
+      : { ...res, total: ops.length, cancelled: signal.aborted }));
     setPhase(DONE);
     api.get('/api/gallery').then(onChanged).catch(() => {});
   }
@@ -142,8 +142,8 @@ export default function GalleryImportExport({ photos, canEdit, onChanged }) {
         const title = result.cancelled ? 'Import cancelled' : problems ? 'Import finished with problems' : 'Import complete';
         return (
           <ImportProgressModal title={title} tone={problems ? 'warn' : 'ok'}
-            percent={pct(result.saved, plan.importCount)}
-            bars={[{ label: 'Photos uploaded', done: result.uploaded, total: result.uploaded }, { label: 'Changes saved', done: result.saved, total: plan.importCount }]}
+            percent={pct(result.saved, result.total)}
+            bars={[{ label: 'Photos uploaded', done: result.uploaded, total: result.uploaded }, { label: 'Changes saved', done: result.saved, total: result.total }]}
             chips={[
               { count: result.added, label: 'added', tone: 'new' }, { count: result.replaced, label: 'replaced', tone: 'update' }, { count: result.removed, label: 'removed', tone: 'removed' },
               { count: result.failed.length, label: 'failed', tone: 'failed' }, { count: result.skipped.length, label: 'not run', tone: 'info' },

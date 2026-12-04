@@ -93,8 +93,8 @@ export default function ProgrammeImportExport({ programmes, canEdit, onChanged }
       onTick: setTick,
     });
     setResult((prev) => (resume && prev
-      ? { ...res, created: prev.created + res.created, updated: prev.updated + res.updated, reused: prev.reused + res.reused, fingerprints: prev.fingerprints + res.fingerprints, uploaded: prev.uploaded + res.uploaded, cancelled: signal.aborted }
-      : { ...res, cancelled: signal.aborted }));
+      ? { ...res, total: prev.total, created: prev.created + res.created, updated: prev.updated + res.updated, reused: prev.reused + res.reused, fingerprints: prev.fingerprints + res.fingerprints, uploaded: prev.uploaded + res.uploaded, cancelled: signal.aborted }
+      : { ...res, total: items.length, cancelled: signal.aborted }));
     setPhase(DONE);
     api.get('/api/programmes').then(onChanged).catch(() => {});
   }
@@ -139,8 +139,8 @@ export default function ProgrammeImportExport({ programmes, canEdit, onChanged }
         const title = result.cancelled ? 'Import cancelled' : problems ? 'Import finished with problems' : 'Import complete';
         return (
           <ImportProgressModal title={title} tone={problems ? 'warn' : 'ok'}
-            percent={pct(result.created + result.updated, plan.importCount)}
-            bars={[{ label: 'Photos uploaded', done: result.uploaded, total: result.uploaded }, { label: 'Programmes saved', done: result.created + result.updated, total: plan.importCount }]}
+            percent={pct(result.created + result.updated, result.total)}
+            bars={[{ label: 'Photos uploaded', done: result.uploaded, total: result.uploaded }, { label: 'Programmes saved', done: result.created + result.updated, total: result.total }]}
             chips={[
               { count: result.created, label: 'created', tone: 'new' }, { count: result.updated, label: 'updated', tone: 'update' },
               { count: result.failed.length, label: 'failed', tone: 'failed' }, { count: result.skipped.length, label: 'not run', tone: 'info' },
