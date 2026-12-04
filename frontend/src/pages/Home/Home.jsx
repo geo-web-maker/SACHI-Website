@@ -8,37 +8,40 @@ import CtaBand from '../../components/CtaBand/CtaBand';
 import Slideshow from '../../components/Slideshow/Slideshow';
 import RotatingWord from '../../components/RotatingWord/RotatingWord';
 import Accordion from '../../components/Accordion/Accordion';
-import { programmes } from '../../data/programmes';
+import { useFetch } from '../../hooks/useFetch';
+import { sanitizeHtml } from '../../lib/sanitizeHtml';
 import { modelPillars } from '../../data/modelPillars';
 import { faqs } from '../../data/faqs';
 import styles from './Home.module.css';
 
 const iconMap = PROGRAMME_ICONS;
 
-const stats = [
+const buildStats = (programmeCount) => [
   { num: '2022', label: 'Founded in Kampala' },
-  { num: '8', label: 'Programme areas' },
+  { num: String(programmeCount || 8), label: 'Programme areas' },
   { num: 'Sub-Saharan', label: 'Regional reach' },
   { num: 'Evidence-based', label: 'Our model' },
 ];
 
 const rotatingWords = ['water', 'research', 'nutrition', 'safety', 'people'];
 
-// One representative image per programme, so the hero slideshow shows real
-// programme variety rather than a single decorative photo. Images are
-// committed to the repo under /public/images/hero and referenced by path —
-// see programmes.js `heroImage` field. Programmes without a real photo yet
-// (still on a placeholder .svg) are skipped here rather than shown as an
-// empty/placeholder slide — see public/images/README.md for what's missing.
-const heroImages = programmes
-  .filter((p) => p.heroImage && !p.heroImage.endsWith('.svg'))
-  .map((p) => ({
-    id: p.slug,
-    caption: p.title,
-    image_url: p.heroImage,
-  }));
+// One representative image per programme (its first uploaded photo), so the hero
+// slideshow shows real programme variety. Programmes without a photo yet are
+// skipped rather than shown as an empty slide.
+const toHeroImages = (programmes) =>
+  (programmes ?? [])
+    .map((p) => {
+      const photo = p.images?.find((img) => img.image_url);
+      return photo ? { id: p.slug, caption: photo.caption || p.title, image_url: photo.image_url } : null;
+    })
+    .filter(Boolean);
 
 export default function Home() {
+  // Same source as the Programmes page: whatever is saved in the admin panel.
+  const { data: programmes, loading, error } = useFetch('/api/programmes');
+  const heroImages = toHeroImages(programmes);
+  const stats = buildStats(programmes?.length);
+
   return (
     <>
       <Helmet>
@@ -107,8 +110,10 @@ export default function Home() {
         <div className={`${styles.inner} wrap`}>
           <div className={styles.eyebrowLabel}>Programmes</div>
           <h2 className={styles.h2}>Eight ways we reduce health risk.</h2>
+          {loading && <p>Loading programmes…</p>}
+          {error && <p>Couldn't load programmes right now — please try again shortly.</p>}
           <div className={styles.iconGrid}>
-            {programmes.map((p) => {
+            {(programmes ?? []).map((p) => {
               const Icon = iconMap[p.icon];
               return (
                 <Link to={`/programmes/${p.slug}`} className={styles.iconCard} key={p.slug}>
@@ -116,7 +121,7 @@ export default function Home() {
                     {Icon && <Icon size={20} strokeWidth={1.75} />}
                   </div>
                   <h3>{p.title}</h3>
-                  <p>{p.teaser}</p>
+                  <div className={styles.cardTeaser} dangerouslySetInnerHTML={{ __html: sanitizeHtml(p.teaser) }} />
                 </Link>
               );
             })}

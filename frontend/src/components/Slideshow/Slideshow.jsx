@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './Slideshow.module.css';
 
-// The slide frame adopts each photo's real aspect ratio once it loads (see
-// handleImageLoad below), so images always display in full via
-// object-fit: cover with minimal cropping, rather than being force-fitted
-// into a mismatched box shape. `aspect` is only a fallback used before any
-// image has loaded.
+// The frame keeps ONE fixed aspect ratio (the `aspect` prop) for every photo, so
+// the page layout never jumps when the slideshow moves between landscape and
+// portrait pictures. Each photo is shown whole (`fit="contain"`, the default) on
+// top of a blurred copy of itself, so nothing important is cropped out and there
+// are no empty bars. Use `fit="cover"` only for purely decorative images.
 //
-// All photos are mounted at once (stacked, opacity-toggled) rather than
-// swapped one at a time, so slide changes crossfade smoothly instead of
-// hard-cutting, and each photo's aspect ratio is already known by the time
-// its slide becomes active (no reload/flash).
+// All photos are mounted at once (stacked, opacity-toggled) so slide changes
+// crossfade smoothly instead of hard-cutting.
 //
 // Identity for each slide is keyed by its array position, not img.id —
 // backend/Cloudinary-sourced photos don't always carry a stable id field,
@@ -20,22 +18,16 @@ import styles from './Slideshow.module.css';
 export default function Slideshow({
   images,
   aspect = '16 / 8',
+  fit = 'contain',
   showThumbnails = false,
   autoPlay = true,
   intervalMs = 4000,
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [aspects, setAspects] = useState({});
   const timerRef = useRef(null);
 
   const count = images?.length ?? 0;
-
-  const handleImageLoad = (i) => (e) => {
-    const { naturalWidth, naturalHeight } = e.target;
-    if (!naturalWidth || !naturalHeight) return;
-    setAspects((prev) => ({ ...prev, [i]: naturalWidth / naturalHeight }));
-  };
 
   useEffect(() => {
     if (!autoPlay || paused || count <= 1) return undefined;
@@ -56,7 +48,7 @@ export default function Slideshow({
   }
 
   const current = images[index];
-  const liveAspect = aspects[index];
+  const backdrop = current.image_url ? `url("${encodeURI(current.image_url)}")` : undefined;
 
   return (
     <div
@@ -64,15 +56,17 @@ export default function Slideshow({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className={styles.slide} style={{ aspectRatio: liveAspect ?? aspect }}>
+      <div
+        className={`${styles.slide} ${fit === 'cover' ? '' : styles.slideBlur}`}
+        style={{ aspectRatio: aspect, '--bg': backdrop }}
+      >
         {images.map((img, i) =>
           img.image_url ? (
             <img
               key={img.id ?? i}
-              className={`${styles.slideImg} ${i === index ? styles.slideImgActive : ''}`}
+              className={`${styles.slideImg} ${fit === 'cover' ? styles.fitCover : styles.fitContain} ${i === index ? styles.slideImgActive : ''}`}
               src={img.image_url}
               alt={img.caption}
-              onLoad={handleImageLoad(i)}
             />
           ) : null
         )}

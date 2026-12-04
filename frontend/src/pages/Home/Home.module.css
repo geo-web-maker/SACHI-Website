@@ -268,3 +268,11 @@
     font-size: 24px;
   }
 }
+
+/* Teasers come from the admin panel and can be long, so cards show the first few lines. */
+.cardTeaser {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -46,7 +46,7 @@ export default function ProgrammeDetail() {
           <div className={styles.eyebrowLabel}>Gallery</div>
           <h2 className={styles.h2}>From the field</h2>
           <div className={styles.gallerySlideshow}>
-            <Slideshow images={programme.images} aspect="4 / 3" showThumbnails />
+            <Slideshow images={programme.images} aspect="3 / 2" showThumbnails />
           </div>
           <SupportNote text={`Your support keeps ${programme.title} running. Even a small monthly gift helps us reach more communities.`} />
         </div>
