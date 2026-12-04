@@ -9,7 +9,7 @@ export function buildGalleryPlan(fileImages, existing, { legacyUnchanged, mode }
   const knownHashes = knownHashMap([existing]);
   const { photos, counts } = planImages(fileImages, existing, { legacyUnchanged, mode, knownHashes });
   const warnings = photos.filter((p) => p.kind === 'missing').map((p) => `${p.caption || p.id}: ${p.note}.`);
-  photos.filter((p) => p.checksumMismatch).forEach((p) => warnings.push(`“${p.caption || p.id}”: checksum differs from the sha256 in the file (the actual picture is used).`));
+  photos.filter((p) => p.checksumMismatch).forEach((p) => warnings.push(`“${p.caption || p.id}”: checksum doesn’t match the sha256 listed in the file. The picture itself will be used.`));
   const errors = [];
   const ids = new Set();
   fileImages.forEach((f, i) => {

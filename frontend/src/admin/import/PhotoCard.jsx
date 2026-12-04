@@ -23,7 +23,7 @@ export default function PhotoCard({ photo }) {
       <figcaption>
         <span className={`${styles.pill} ${styles[`pill_${photo.kind}`]}`}>{LABEL[photo.kind]}</span>
         {photo.note && <span className={styles.photoNote}>{photo.note}</span>}
-        {photo.checksumMismatch && <span className={styles.photoWarn}>File checksum didn’t match its declared sha256</span>}
+        {photo.checksumMismatch && <span className={styles.photoWarn}>The file’s checksum doesn’t match the sha256 declared for it</span>}
         <span className={styles.photoCaption}>{photo.caption || <em>No caption</em>}</span>
         {photo.captionChanged && photo.kind !== 'removed' && photo.kind !== 'missing' && (
           <span className={styles.photoWas}>Caption was: {photo.prevCaption || 'empty'}</span>

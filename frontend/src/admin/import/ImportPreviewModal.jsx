@@ -84,23 +84,23 @@ export default function ImportPreviewModal({
 
       {errors.length > 0 && (
         <div className={styles.errorBox}>
-          <strong>Fix these before importing:</strong>
+          <strong>Fix these problems before importing:</strong>
           <ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
       )}
       {warnings.length > 0 && (
         <div className={styles.warnBox}>
-          <strong>Heads up:</strong>
+          <strong>Please check:</strong>
           <ul>{warnings.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
       )}
 
       {legacyCount > 0 && (
         <div className={styles.legacyBox}>
-          <p><strong>{plural(legacyCount, 'photo')} saved before fingerprints existed.</strong> They match by ID, but we can’t prove the picture is identical.</p>
+          <p><strong>{plural(legacyCount, 'photo')} saved before fingerprints existed.</strong> They match by ID, but we can’t confirm the picture is identical.</p>
           <label className={styles.check}>
             <input type="checkbox" checked={legacyUnchanged} onChange={(e) => onLegacy(e.target.checked)} />
-            <span>Treat them as unchanged — skip re-uploading and just record their fingerprints (one-time).</span>
+            <span>Treat them as unchanged: skip re-uploading and only record their fingerprints (one-time).</span>
           </label>
         </div>
       )}

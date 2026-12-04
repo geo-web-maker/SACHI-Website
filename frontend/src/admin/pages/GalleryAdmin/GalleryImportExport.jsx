@@ -172,7 +172,7 @@ export default function GalleryImportExport({ photos, canEdit, onChanged }) {
         <ImportProgressModal title={exportResult.failures.length ? 'Export finished with problems' : 'Export complete'} tone={exportResult.failures.length ? 'warn' : 'ok'} percent={100}
           bars={[{ label: 'Photos downloaded', done: exportResult.photos, total: exportResult.photos + exportResult.failures.length }, { label: 'Photos listed', done: exportResult.programmes, total: exportResult.programmes }]}
           chips={[{ count: exportResult.programmes, label: 'photos listed', tone: 'update' }, { count: exportResult.photos, label: 'photos in ZIP', tone: 'added' }, { count: exportResult.failures.length, label: 'kept as links', tone: 'failed' }]}
-          message={`${(exportResult.bytes / 1048576).toFixed(1)} MB downloaded. ${exportResult.failures.length ? `${plural(exportResult.failures.length, 'photo')} couldn’t be fetched, so the file keeps their links instead.` : 'Import this ZIP on any copy of the site to restore it.'}`}
+          message={`${(exportResult.bytes / 1048576).toFixed(1)} MB downloaded. ${exportResult.failures.length ? `${plural(exportResult.failures.length, 'photo')} couldn’t be downloaded, so the ZIP keeps their links instead.` : 'Import this ZIP into another copy of the site to restore it.'}`}
           rows={rowList}
           actions={<button className="a-btn a-btn-primary" onClick={reset}>Done</button>} onClose={reset} />
       )}

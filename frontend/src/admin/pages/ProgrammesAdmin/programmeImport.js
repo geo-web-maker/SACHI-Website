@@ -33,13 +33,13 @@ export function buildProgrammePlan(rows, existing, { legacyUnchanged, mode }) {
     const eff = { slug, title: row.title ?? ex?.title ?? '', icon: row.icon ?? ex?.icon ?? '', teaser: row.teaser ?? ex?.teaser ?? '', body: row.body ?? ex?.body ?? '' };
     const rowWarnings = [];
 
-    if (!slug) errors.push(`${label}: missing slug`);
+    if (!slug) errors.push(`${label}: the slug is missing`);
     else if (seen.has(slug)) errors.push(`${label}: slug "${slug}" appears twice in the file`);
     seen.add(slug);
     if (slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) errors.push(`${label}: slug "${slug}" must be lowercase letters, numbers and hyphens`);
-    if (!eff.title) errors.push(`${label}: missing title`);
-    if (!eff.icon) errors.push(`${label}: missing icon`);
-    if (!ex && !eff.teaser && !eff.body) errors.push(`${label}: missing teaser and body`);
+    if (!eff.title) errors.push(`${label}: the title is missing`);
+    if (!eff.icon) errors.push(`${label}: the icon is missing`);
+    if (!ex && !eff.teaser && !eff.body) errors.push(`${label}: needs a teaser or a body`);
 
     const ids = new Set();
     for (const img of row.images ?? []) {
@@ -50,7 +50,7 @@ export function buildProgrammePlan(rows, existing, { legacyUnchanged, mode }) {
 
     if (!ex) {
       const twin = existing.find((p) => norm(p.title) === norm(eff.title) || distance(p.slug, slug) <= 2);
-      if (twin) rowWarnings.push(`Looks like “${twin.title}” (${twin.slug}). If that's the same programme, fix the slug — otherwise this creates a second one.`);
+      if (twin) rowWarnings.push(`This slug is very similar to “${twin.title}” (${twin.slug}). If it is the same programme, correct the slug; otherwise a second programme will be created.`);
     }
 
     const fieldChanges = ex
@@ -60,7 +60,7 @@ export function buildProgrammePlan(rows, existing, { legacyUnchanged, mode }) {
 
     // No "images" key at all = leave photos untouched.
     const { photos, counts } = planImages(row.images ?? [], ex?.images ?? [], { legacyUnchanged, mode: row.images === undefined ? 'merge' : mode, knownHashes });
-    photos.filter((p) => p.checksumMismatch).forEach((p) => rowWarnings.push(`Photo “${p.caption || p.id}”: checksum differs from the sha256 in the file (the actual picture is used).`));
+    photos.filter((p) => p.checksumMismatch).forEach((p) => rowWarnings.push(`Photo “${p.caption || p.id}”: checksum doesn’t match the sha256 listed in the file. The picture itself will be used.`));
 
     const status = !ex ? 'new' : counts.changes === 0 && fieldChanges.length === 0 ? 'unchanged' : 'update';
     const parts = [];

@@ -65,8 +65,8 @@ describe('buildProgrammePlan', () => {
   it('blocks bad rows and warns on a mistyped slug', () => {
     const p = buildProgrammePlan([{ slug: 'helth', title: 'Health', icon: 'Heart', teaser: 'x', images: [] }, { slug: 'Bad Slug', title: '', images: [] }], [prog()], { legacyUnchanged: false, mode: 'exact' });
     expect(p.errors.join()).toMatch(/must be lowercase/);
-    expect(p.errors.join()).toMatch(/missing title/);
-    expect(p.warnings.join()).toMatch(/Looks like “Health”/);
+    expect(p.errors.join()).toMatch(/the title is missing/);
+    expect(p.warnings.join()).toMatch(/very similar to “Health”/);
   });
 });
 

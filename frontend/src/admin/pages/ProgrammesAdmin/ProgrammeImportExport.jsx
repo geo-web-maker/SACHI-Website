@@ -147,7 +147,7 @@ export default function ProgrammeImportExport({ programmes, canEdit, onChanged }
               { count: result.uploaded, label: 'photos uploaded', tone: 'info' }, { count: result.reused, label: 'photos reused', tone: 'info' },
               { count: result.fingerprints, label: 'fingerprints recorded', tone: 'info' },
             ].filter((c) => c.count > 0)}
-            message={result.cancelled ? 'Programmes saved before you cancelled stay saved. Nothing was half-written.' : undefined}
+            message={result.cancelled ? 'Programmes saved before you cancelled stay saved.' : undefined}
             rows={rowList}
             actions={<>
               {problems > 0 && <button className="a-btn" onClick={retryFailed}>Retry {problems} not saved</button>}
@@ -169,7 +169,7 @@ export default function ProgrammeImportExport({ programmes, canEdit, onChanged }
         <ImportProgressModal title={exportResult.failures.length ? 'Export finished with problems' : 'Export complete'} tone={exportResult.failures.length ? 'warn' : 'ok'} percent={100}
           bars={[{ label: 'Photos downloaded', done: exportResult.photos, total: exportResult.photos + exportResult.failures.length }, { label: 'Programmes written', done: exportResult.programmes, total: exportResult.programmes }]}
           chips={[{ count: exportResult.programmes, label: 'programmes', tone: 'update' }, { count: exportResult.photos, label: 'photos in ZIP', tone: 'added' }, { count: exportResult.failures.length, label: 'kept as links', tone: 'failed' }]}
-          message={`${(exportResult.bytes / 1048576).toFixed(1)} MB downloaded. ${exportResult.failures.length ? `${plural(exportResult.failures.length, 'photo')} couldn’t be fetched, so the file keeps their links instead.` : 'Import this ZIP on any copy of the site to restore it.'}`}
+          message={`${(exportResult.bytes / 1048576).toFixed(1)} MB downloaded. ${exportResult.failures.length ? `${plural(exportResult.failures.length, 'photo')} couldn’t be downloaded, so the ZIP keeps their links instead.` : 'Import this ZIP into another copy of the site to restore it.'}`}
           rows={rowList}
           actions={<button className="a-btn a-btn-primary" onClick={reset}>Done</button>} onClose={reset} />
       )}
