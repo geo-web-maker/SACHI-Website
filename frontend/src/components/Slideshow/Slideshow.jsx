@@ -20,6 +20,8 @@ export default function Slideshow({
   aspect = '16 / 8',
   fit = 'contain',
   showThumbnails = false,
+  showCaption = false,
+  captionBelow = false,
   autoPlay = true,
   intervalMs = 4000,
 }) {
@@ -56,6 +58,7 @@ export default function Slideshow({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      <div className={styles.main}>
       <div
         className={`${styles.slide} ${fit === 'cover' ? '' : styles.slideBlur}`}
         style={{ aspectRatio: aspect, '--bg': backdrop }}
@@ -73,6 +76,15 @@ export default function Slideshow({
         {!current.image_url && (
           <span className={styles.placeholder}>[ {current.caption} ]</span>
         )}
+        {showCaption && !captionBelow && current.image_url && current.caption && (
+          <figcaption key={index} className={styles.caption}>
+            {current.caption}
+          </figcaption>
+        )}
+      </div>
+      {captionBelow && current.caption && (
+        <p key={index} className={styles.captionBelow}>{current.caption}</p>
+      )}
       </div>
 
       {count > 1 && showThumbnails && (
@@ -83,7 +95,8 @@ export default function Slideshow({
               className={`${styles.thumb} ${i === index ? styles.thumbActive : ''}`}
               onClick={() => setIndex(i)}
             >
-              {img.caption}
+              {img.image_url && <img src={img.image_url} alt="" loading="lazy" />}
+              <span>{img.caption}</span>
             </button>
           ))}
         </div>

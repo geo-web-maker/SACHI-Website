@@ -48,3 +48,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.chip {
+  border: 1px solid #0e3b4333;
+  background: transparent;
+  color: var(--deep);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: .6;
+  margin-left: 4px;
+}
+
+.chipOn {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+}

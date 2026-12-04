@@ -32,7 +32,7 @@ export default function ProgrammeDetail() {
       <section className={styles.section}>
         <div className={`${styles.narrow} wrap`}>
           <div className={styles.heroSlideshow}>
-            <Slideshow images={programme.images} aspect="16 / 8" />
+            <Slideshow images={programme.images} aspect="16 / 8" showCaption />
           </div>
           <div
             className={styles.richBody}
@@ -46,7 +46,7 @@ export default function ProgrammeDetail() {
           <div className={styles.eyebrowLabel}>Gallery</div>
           <h2 className={styles.h2}>From the field</h2>
           <div className={styles.gallerySlideshow}>
-            <Slideshow images={programme.images} aspect="3 / 2" showThumbnails />
+            <Slideshow images={programme.images} aspect="3 / 2" showThumbnails captionBelow />
           </div>
           <SupportNote text={`Your support keeps ${programme.title} running. Even a small monthly gift helps us reach more communities.`} />
         </div>

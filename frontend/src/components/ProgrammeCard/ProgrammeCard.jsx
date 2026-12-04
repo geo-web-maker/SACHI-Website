@@ -17,6 +17,7 @@ export default function ProgrammeCard({ slug, num, title, teaser, images, flip }
             images={photos}
             aspect="4 / 3"
             intervalMs={9000}
+            showCaption
           />
         ) : (
           '[ programme photography ]'

@@ -103,3 +103,67 @@
 
 .fitContain { object-fit: contain; }
 .fitCover { object-fit: cover; }
+
+/* Caption bar anchored to the bottom of the photo. The dark gradient keeps the
+   white text readable on any picture without hiding much of it. */
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 36px 22px 16px;
+  background: linear-gradient(to top, #0e3b43e6 0%, #0e3b4399 55%, transparent 100%);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  animation: captionIn 500ms ease both;
+  pointer-events: none;
+}
+
+@keyframes captionIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption { animation: none; }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Caption under the photo (gallery layout). Re-keyed per slide so it fades in. */
+.captionBelow {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #0e3b43cc;
+  animation: captionIn 500ms ease both;
+}
+
+/* Thumbnail buttons: small picture with its caption beneath. */
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+}
+
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.thumb span {
+  font-size: 10.5px;
+  line-height: 1.3;
+}
