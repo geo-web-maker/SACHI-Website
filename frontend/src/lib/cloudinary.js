@@ -1,6 +1,6 @@
 import { api } from './api';
 
-export async function uploadToCloudinary(file) {
+export async function uploadToCloudinary(file, { signal } = {}) {
   const { signature, timestamp, api_key, cloud_name, folder } =
     await api.post('/api/admin/uploads/cloudinary-signature', {});
 
@@ -14,6 +14,7 @@ export async function uploadToCloudinary(file) {
   const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, {
     method: 'POST',
     body: formData,
+    signal,
   });
 
   if (!res.ok) {

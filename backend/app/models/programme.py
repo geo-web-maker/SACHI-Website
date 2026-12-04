@@ -6,8 +6,9 @@ from app.models.common import PyObjectId
 class ProgrammeImage(BaseModel):
     id: str
     caption: str
-    image_url: str | None = None   # added
-    sha256: str | None = None      # SHA-256 of the original image bytes; lets import recognise the same picture
+    image_url: str | None = None
+    # SHA-256 of the image bytes (hex). None on photos saved before fingerprints existed.
+    sha256: str | None = None
 
 
 class ProgrammeOut(BaseModel):

@@ -24,6 +24,12 @@
   max-width: 720px;
 }
 
+.body input[type='checkbox'],
+.body input[type='radio'] {
+  width: auto;
+  padding: 0;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -63,7 +69,7 @@
   margin-bottom: 6px;
 }
 
-.body input,
+.body input:not([type='checkbox']):not([type='radio']),
 .body select,
 .body textarea {
   width: 100%;

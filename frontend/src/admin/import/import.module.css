@@ -1,0 +1,120 @@
+/* Shared by every import/export screen. Colours come from admin-tokens.css. */
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+
+/* ── Progress ─────────────────────────────────────────────────────────── */
+.progressTop { display: flex; align-items: center; gap: 14px; }
+.bar { flex: 1; height: 10px; border-radius: 100px; background: #e9ecef; overflow: hidden; }
+.barThin { height: 5px; margin-top: 6px; }
+.barFill { height: 100%; border-radius: 100px; transition: width 0.25s ease; }
+.tone_run { background: var(--a-sidebar); }
+.tone_ok { background: var(--a-success); }
+.tone_warn { background: #c28f2c; }
+.tone_error { background: #b4402e; }
+.percent { font-family: var(--a-font-mono); font-size: 12.5px; color: var(--a-text-dim); min-width: 38px; text-align: right; }
+
+.subBars { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.subLabel { font-size: 12.5px; color: var(--a-text-dim); }
+.subLabel strong { color: var(--a-text); }
+.message { font-size: 13.5px; color: var(--a-text-dim); margin: 0; }
+
+.chipRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 100px; background: #eef0f2; color: var(--a-text-dim); }
+.chip strong { font-weight: 700; }
+.chip_new { background: var(--a-success-bg); color: #2f5d3d; }
+.chip_update { background: #e3edf9; color: #1d4f91; }
+.chip_added { background: var(--a-success-bg); color: #2f5d3d; }
+.chip_replaced { background: var(--a-warn-bg); color: var(--a-warn-text); }
+.chip_removed, .chip_failed { background: #fbe4e0; color: #8d2a1c; }
+.chip_info { background: #eef0f2; color: var(--a-text-dim); }
+
+.statusList { list-style: none; margin: 0; padding: 0; border: 1px solid var(--a-border); border-radius: 10px; overflow: hidden; }
+.statusRow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13.5px; border-top: 1px solid var(--a-border); }
+.statusRow:first-child { border-top: 0; }
+.statusFailed { background: #fdf4f2; }
+.statusIcon { display: inline-flex; justify-content: center; }
+.icon_waiting { color: #9aa3ad; }
+.icon_working { color: var(--a-sidebar); }
+.icon_done { color: var(--a-success); }
+.icon_failed { color: #b4402e; }
+.icon_skipped { color: #9aa3ad; }
+.statusLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statusDetail { font-size: 12.5px; color: var(--a-text-dim); max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.statusFailed .statusDetail { color: #8d2a1c; }
+
+/* ── Preview ──────────────────────────────────────────────────────────── */
+.fileLine { margin: 0; font-size: 13px; color: var(--a-text-dim); }
+.fileLine code { font-family: var(--a-font-mono); color: var(--a-text); }
+.footNote { margin-right: auto; align-self: center; font-size: 13px; color: var(--a-text-dim); }
+
+.errorBox, .warnBox, .legacyBox { border-radius: 10px; padding: 12px 16px; font-size: 13px; }
+.errorBox { background: #fdf0ee; color: #8d2a1c; }
+.warnBox, .legacyBox { background: var(--a-warn-bg); color: var(--a-warn-text); }
+.errorBox ul, .warnBox ul { margin: 6px 0 0; padding-left: 18px; }
+.legacyBox p { margin: 0 0 10px; }
+
+/* Checkbox / radio rows: the Modal's global `input { width: 100% }` is reset in Modal.module.css. */
+/* Doubled class: beats Modal's `.body label { display: block; margin-bottom: 6px; ... }` regardless of CSS order. */
+label.check.check, label.radio.radio { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; font-size: 13px; font-weight: 500; color: inherit; }
+.check input, .radio input { margin: 3px 0 0; flex: none; }
+.legacyBox label.check.check { font-weight: 600; color: var(--a-warn-text); }
+label.hideRow.hideRow { color: var(--a-text-dim); font-weight: 600; }
+
+.fieldset { border: 1px solid var(--a-border); border-radius: 10px; margin: 0; padding: 10px 16px 14px; display: grid; gap: 12px; }
+.fieldset legend { font-size: 12.5px; color: var(--a-text-dim); padding: 0 6px; }
+.radio span { display: grid; gap: 2px; }
+.radio strong { font-size: 13.5px; color: var(--a-text); }
+.radio small { font-size: 12.5px; color: var(--a-text-dim); font-weight: 400; }
+
+.secList { display: grid; gap: 8px; }
+.sec { border: 1px solid var(--a-border); border-radius: 10px; overflow: hidden; background: #fff; }
+.secHead { all: unset; box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; cursor: pointer; font-size: 13.5px; }
+.secHead:hover { background: #fafbfc; }
+.secHead:focus-visible { outline: 2px solid var(--a-sidebar); outline-offset: -2px; }
+.chev { color: var(--a-text-dim); transition: transform 0.15s; flex: none; }
+.chevOpen { transform: rotate(90deg); }
+.secTitle { font-weight: 600; }
+.secSlug { font-family: var(--a-font-mono); font-size: 12px; color: var(--a-text-dim); }
+.secSummary { margin-left: auto; font-size: 12.5px; color: var(--a-text-dim); }
+
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+.badge_new { background: var(--a-success-bg); color: #2f5d3d; }
+.badge_update { background: #e3edf9; color: #1d4f91; }
+.badge_unchanged { background: #eef0f2; color: var(--a-text-dim); }
+
+.secBody { border-top: 1px solid var(--a-border); padding: 14px; display: grid; gap: 14px; }
+.subHead { margin: 0 0 8px; font-size: 13px; font-weight: 700; }
+.warnLine { margin: 0; font-size: 12.5px; color: var(--a-warn-text); }
+.changeList { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
+.changeList li { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.changeList strong { flex: none; width: 56px; }
+.was { color: var(--a-text-dim); text-decoration: line-through; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arrow { color: var(--a-text-dim); }
+
+.photoGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.photo { margin: 0; border: 1px solid var(--a-border); border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.photo_added { border-color: #9cc4a7; }
+.photo_replaced { border-color: #e0b36d; }
+.photo_removed, .photo_missing { border-color: #e3a198; }
+.photo_removed .photoThumb img:first-child { opacity: 0.45; filter: grayscale(1); }
+.photoThumb { position: relative; aspect-ratio: 4 / 3; background: #eef0f2; display: grid; place-items: center; font-size: 12px; color: var(--a-text-dim); }
+.photoThumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photoBefore { position: absolute; right: 6px; bottom: 6px; width: 38px !important; height: 30px !important; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 1px 4px #0004; }
+.photo figcaption { display: grid; gap: 4px; padding: 8px; font-size: 12px; }
+.pill { justify-self: start; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+.pill_added { background: var(--a-success-bg); color: #2f5d3d; }
+.pill_replaced { background: var(--a-warn-bg); color: var(--a-warn-text); }
+.pill_unchanged, .pill_legacy, .pill_kept { background: #eef0f2; color: var(--a-text-dim); }
+.pill_removed, .pill_missing { background: #fbe4e0; color: #8d2a1c; }
+.photoNote { color: var(--a-text-dim); }
+.photoWarn { color: #8d2a1c; }
+.photoCaption { color: var(--a-text); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.photoWas { color: var(--a-text-dim); font-size: 11.5px; }
+
+@media (max-width: 560px) {
+  .subBars { grid-template-columns: 1fr; }
+  .secSummary { margin-left: 0; width: 100%; }
+  .changeList li { flex-wrap: wrap; }
+}

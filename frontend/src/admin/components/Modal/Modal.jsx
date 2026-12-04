@@ -6,7 +6,7 @@ export default function Modal({ title, onClose, children, footer, wide = false }
       <div className={`${styles.panel} ${wide ? styles.wide : ''}`} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h3>{title}</h3>
-          <button className={styles.close} onClick={onClose} aria-label="Close">&times;</button>
+          {onClose && <button className={styles.close} onClick={onClose} aria-label="Close">&times;</button>}
         </div>
         <div className={styles.body}>{children}</div>
         {footer && <div className={styles.footer}>{footer}</div>}
